@@ -72,4 +72,11 @@ This repository holds only the published page.
 It is built from the paul-voice project, which also holds a desktop version in Python and a noise-vocoded speech activity.
 Changes made here are replaced at the next deployment.
 
-The page uses Latin Modern Sans, under the GUST Font License, included in `fonts/`.
+
+## License
+
+Copyright © 2026 Marc Evrard.
+
+This work is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/) (CC BY-SA 4.0).
+The full text is in [`LICENSE`](LICENSE).
+The page uses Latin Modern Sans, which is not covered by it: the font is under the GUST Font License, included in `fonts/`.
