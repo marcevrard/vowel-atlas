@@ -6,17 +6,73 @@
   <title>Vowel Atlas</title>
   <link rel="stylesheet" href="static/style.css">
 </head>
-<body>
+<body data-view="welcome">
+  <section id="welcome" aria-labelledby="welcome-title">
+    <div class="welcome-top">
+      <h1 id="welcome-title"></h1>
+      <label class="language">
+        <span id="language-label"></span>
+        <select id="language">
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+        </select>
+      </label>
+    </div>
+    <p id="welcome-intro" class="lead"></p>
+    <div class="doors">
+      <button type="button" class="door" data-open="spectrum">
+        <svg viewBox="0 0 300 110" aria-hidden="true">
+          <path class="peaks" d="M0,92 C40,88 50,30 70,30 C90,30 96,72 120,72 C146,72 150,24 170,24 C192,24 200,66 222,66 C240,66 244,46 256,46 C272,46 284,82 300,88" />
+          <path class="marks" d="M70,8 V104 M170,8 V104 M256,8 V104" />
+        </svg>
+        <span class="door-name" id="door-spectrum"></span>
+        <span class="door-text" id="door-spectrum-text"></span>
+      </button>
+      <button type="button" class="door" data-open="chart">
+        <svg viewBox="0 0 300 110" aria-hidden="true">
+          <circle class="zone" cx="70" cy="24" r="16" />
+          <circle class="zone" cx="150" cy="90" r="16" />
+          <circle class="zone" cx="240" cy="28" r="16" />
+          <path class="triangle" d="M70,24 L150,90 L240,28 Z" />
+          <circle class="voice" cx="128" cy="46" r="8" />
+        </svg>
+        <span class="door-name" id="door-chart"></span>
+        <span class="door-text" id="door-chart-text"></span>
+      </button>
+    </div>
+    <div class="welcome-notes">
+      <section>
+        <h2 id="manual-title"></h2>
+        <ol id="manual"></ol>
+        <p id="manual-more"></p>
+      </section>
+      <section>
+        <h2 id="privacy-title"></h2>
+        <div id="privacy"></div>
+      </section>
+    </div>
+    <div class="credit">
+      <div class="logos">
+        <a href="https://www.universite-paris-saclay.fr/" target="_blank" rel="noopener">
+          <img class="saclay" src="static/logos/paris-saclay.svg" alt="Université Paris-Saclay">
+        </a>
+        <a href="https://www.cnrs.fr/" target="_blank" rel="noopener">
+          <img class="cnrs" src="static/logos/cnrs.svg" alt="CNRS">
+        </a>
+        <a href="https://www.lisn.upsaclay.fr/" target="_blank" rel="noopener">
+          <img class="lisn" src="static/logos/lisn.svg" alt="LISN, Laboratoire Interdisciplinaire des Sciences du Numérique">
+        </a>
+      </div>
+      <p id="credit-line"></p>
+    </div>
+  </section>
   <header>
     <h1 id="title"></h1>
     <span id="meter-label" class="legend"></span>
     <div id="meter" class="meter off" role="meter" aria-valuemin="-60" aria-valuemax="0">
       <div class="fill"></div><div class="peak"></div><div class="gate"></div>
     </div>
-    <select id="language" aria-label="Language">
-      <option value="en">English</option>
-      <option value="fr">Français</option>
-    </select>
+    <button id="home-button" type="button"></button>
     <button id="settings-button" type="button"></button>
   </header>
   <main>
@@ -39,7 +95,6 @@
   </footer>
   <dialog id="settings"></dialog>
   <dialog id="info"><h2></h2><p></p><form method="dialog"><button>OK</button></form></dialog>
-  <p id="offline" hidden></p>
   <script type="module" src="static/engine.js"></script>
   <script type="module" src="static/app.js"></script>
 </body>

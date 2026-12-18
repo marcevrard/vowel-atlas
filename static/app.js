@@ -1,8 +1,7 @@
 // Vowel Atlas's page: it draws what the game sends, and sends back the
-// clicks. See paulvoice/web/app.py for the messages. The game is either the
-// local Python server, over a WebSocket, or, in the standalone page, the
-// TypeScript engine in this tab (webapp/src/main.ts), which offers itself as
-// window.paulvoiceLocal before this module runs.
+// clicks. See src/game/engine.ts for the messages. The game runs in this
+// tab (src/main.ts), and offers itself as globalThis.paulvoiceLocal before this
+// module runs.
 
 import { COLORS, VowelChart, f3Color } from "./chart.js";
 import { SpectrumChart } from "./spectrum.js";
@@ -19,32 +18,27 @@ const page = {
   freqScales: ["Bark"],
   levelUnits: ["dB"],
 };
+/** The links of the welcome page, by placeholder in its texts. */
+const LINKS = {
+  license: ["CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/", "license"],
+  saclay: ["Université Paris-Saclay", "https://www.universite-paris-saclay.fr/"],
+  cnrs: ["CNRS", "https://www.cnrs.fr/"],
+  lisn: ["LISN", "https://www.lisn.upsaclay.fr/"],
+};
 const chart = new VowelChart($("#chart"));
 const spectrum = new SpectrumChart($("#spectrum"));
-let socket = null;
-const local = window.paulvoiceLocal ?? null;
+const local = globalThis.paulvoiceLocal;
 
 const s = () => page.texts[page.lang];
 
 function send(message) {
-  if (local) local.send(message);
-  else if (socket && socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify(message));
+  local.send(message);
 }
 
 // ----- Connection -----
 
 function connect() {
-  if (local) return local.connect(receive);
-  socket = new WebSocket(`ws://${location.host}/ws`);
-  socket.onopen = () => ($("#offline").hidden = true);
-  socket.onmessage = (event) => receive(JSON.parse(event.data));
-  socket.onclose = () => {
-    // The server stopped, or restarts: say so, and try again.
-    const offline = $("#offline");
-    offline.textContent = page.lang === "fr" ? "Connexion au jeu perdue…" : "Lost the connection to the game…";
-    offline.hidden = false;
-    setTimeout(connect, 1000);
-  };
+  local.connect(receive);
 }
 
 function receive(message) {
@@ -65,6 +59,7 @@ function receive(message) {
     chart.setScene(message.scene);
     spectrum.setAxes(message.spectrumAxes);
     renderTexts();
+    renderWelcome();
     renderPanel(message.panel);
     renderTabs();
     if ($("#settings").open) renderSettings();
@@ -87,9 +82,7 @@ function renderTexts() {
   $("#meter-label").textContent = t.meter;
   $("#meter").title = t.meterTip;
   $("#settings-button").textContent = `⚙  ${t.settings}`;
-  $("#language").value = page.lang;
-  $("#language").title = t.langInfo;
-  $("#language").setAttribute("aria-label", t.interfaceLang);
+  $("#home-button").textContent = `⌂  ${t.home}`;
   $("#chart").setAttribute("aria-label", t.chart);
   spectrum.setLegend(t.spectrumLegend);
   renderF3Legend();
@@ -105,9 +98,62 @@ function renderTabs() {
   $("#spectrum-frame").hidden = page.tab !== "spectrum";
 }
 
+// ----- Welcome page -----
+
+function renderWelcome() {
+  const t = s();
+  $("#welcome-title").textContent = t.title;
+  $("#language-label").textContent = t.interfaceLang;
+  $("#language").value = page.lang;
+  $("#language").title = t.langInfo;
+  $("#welcome-intro").textContent = t.welcomeIntro;
+  $("#door-spectrum").textContent = t.tabSpectrum;
+  $("#door-spectrum-text").textContent = t.welcomeSpectrumText;
+  $("#door-chart").textContent = t.tabChart;
+  $("#door-chart-text").textContent = t.welcomeChartText;
+  $("#manual-title").textContent = t.manualTitle;
+  $("#manual").replaceChildren(
+    ...[1, 2, 3, 4, 5].map((k) => text("li", t[`manual${k}`])),
+  );
+  $("#manual-more").textContent = t.manualMore;
+  $("#privacy-title").textContent = t.privacyTitle;
+  const privacy = [t.privacyText, t.privacyBrowser, t.privacyHolds, t.privacyExport];
+  $("#privacy").replaceChildren(...privacy.map((line) => text("p", line)));
+  $("#credit-line").replaceChildren(...withLinks(t.credit));
+}
+
+/** A text's {placeholders} of LINKS, as links that open in a new tab. */
+function withLinks(template) {
+  return template.split(/\{(\w+)\}/).map((part, k) => {
+    if (k % 2 === 0) return part;
+    const [label, href, rel = ""] = LINKS[part];
+    return Object.assign(document.createElement("a"), {
+      href,
+      textContent: label,
+      target: "_blank",
+      rel: `${rel} noopener`.trim(),
+    });
+  });
+}
+
+function showWelcome(on) {
+  document.body.dataset.view = on ? "welcome" : "game";
+}
+
 $("#language").onchange = () => {
   send({ type: "setting", name: "lang", value: $("#language").value });
 };
+
+for (const door of document.querySelectorAll(".door")) {
+  door.onclick = () => {
+    page.tab = door.dataset.open;
+    renderTabs();
+    send({ type: "tab", name: page.tab });
+    showWelcome(false);
+  };
+}
+
+$("#home-button").onclick = () => showWelcome(true);
 
 for (const button of document.querySelectorAll("#tabs button")) {
   button.onclick = () => {
@@ -435,7 +481,7 @@ function saveImage(name) {
   const source = $("#chart");
   const table = page.panel.find((n) => n.kind === "table");
   const rows = table ? [table.header, ...table.rows.map((r) => r.map(([c]) => c))] : [];
-  const ratio = window.devicePixelRatio || 1;
+  const ratio = globalThis.devicePixelRatio || 1;
   const lineHeight = 30;
   const out = document.createElement("canvas");
   out.width = source.width;
@@ -476,8 +522,10 @@ function download(files) {
 // ----- Drawing -----
 
 function animate() {
-  if (page.tab === "chart") chart.draw();
-  else spectrum.draw();
+  // Nothing to draw behind the welcome page.
+  const shown = document.body.dataset.view !== "welcome";
+  if (shown && page.tab === "chart") chart.draw();
+  else if (shown) spectrum.draw();
   requestAnimationFrame(animate);
 }
 

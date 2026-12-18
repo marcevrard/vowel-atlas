@@ -10,22 +10,24 @@ It runs in a web browser, with nothing to install: <https://marcevrard.github.io
 
 1. Open the page in a recent browser (Chrome, Firefox, Edge, or Safari), on a computer with a microphone.
    A headset microphone works best in a noisy room.
+   The welcome page offers the interface language and two large buttons, one for the spectrum and one for the vowel chart.
 
-2. Choose the vowels for calibration and the number of voices, then select "Turn on the microphone".
+2. Select "Turn on the microphone".
    The browser asks for permission to use it.
 
 3. Stay quiet for two seconds while the page measures the noise in the room.
    The Spectrum tab then shows the spectrum of your voice, with the formants marked, without any calibration.
 
-4. Open the Vowel chart tab, and hold the three corner vowels of the language, such as *i*, *a*, and *u*, until each bar fills.
+4. The Vowel chart tab first shows a calibration screen.
+   Choose the vowels for calibration and the number of voices, select "Start", then hold the three corner vowels of the language, such as *i*, *a*, and *u*, until each bar fills.
    This calibration adapts the chart to your voice.
 
 5. Explore the chart, switch to the vowels of another language, or start a 60-second round.
    Higher levels add vowels and shrink the targets.
 
-The menu at the top right chooses the interface language.
-Until calibration starts, it also sets the vowels to calibrate.
-The Settings button next to it holds the placement of the targets, the normalized chart, the frequency scale, and more.
+The interface language is chosen on the welcome page, which the "Home" button at the top right reopens.
+Until calibration starts, the language also sets the vowels to calibrate.
+The Settings button holds the placement of the targets, the normalized chart, the frequency scale, and more.
 An "i" button next to each setting explains it.
 
 Add `?lang=fr` to the address for a French interface.
@@ -37,7 +39,7 @@ It is neither recorded nor sent anywhere, and the page loads nothing from other 
 
 When you give a voice a name, its calibration is saved in your browser, on that computer only, so that the next session can reuse it.
 A calibration holds the name and a few numbers per language, and no sound.
-In the setup screen, "Forget saved voices" removes them all, and "Export saved voices" downloads them as files.
+On the calibration screen, "Forget saved voices" removes them all, and "Export saved voices" downloads them as files.
 
 ## How it works
 
@@ -80,3 +82,4 @@ Copyright © 2026 Marc Evrard.
 This work is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/) (CC BY-SA 4.0).
 The full text is in [`LICENSE`](LICENSE).
 The page uses Latin Modern Sans, which is not covered by it: the font is under the GUST Font License, included in `fonts/`.
+The logos of Université Paris-Saclay, CNRS, and LISN, in `static/logos/`, belong to these institutions and are not covered by it either.
