@@ -3,8 +3,8 @@
 // tab (src/main.ts), and offers itself as globalThis.paulvoiceLocal before this
 // module runs.
 
-import { COLORS, VowelChart, f3Color } from "./chart.js";
-import { SpectrumChart } from "./spectrum.js";
+import { COLORS, VowelChart, f3Color } from "./chart.js?v=2b3b8049";
+import { SpectrumChart } from "./spectrum.js?v=2b3b8049";
 
 const $ = (selector) => document.querySelector(selector);
 const page = {

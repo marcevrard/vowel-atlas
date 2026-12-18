@@ -2,7 +2,7 @@
 // the smoothed envelope, and dashed lines at the formants. The server sends
 // them in the chosen units, with the axes (vowelatlas/view.py).
 
-import { COLORS, fitCanvas, rgba } from "./chart.js";
+import { COLORS, fitCanvas, rgba } from "./chart.js?v=2b3b8049";
 
 const FONT = '"Latin Modern Sans", sans-serif';
 const MARGIN = { left: 72, right: 10, top: 10, bottom: 52 };
