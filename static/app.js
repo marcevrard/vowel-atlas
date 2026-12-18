@@ -12,7 +12,7 @@ const page = {
   texts: null,
   lang: "en",
   settings: {},
-  tab: "chart",
+  tab: "spectrum",
   panel: [],
   f3Range: [1800, 3600],
   persistRange: [0.1, 1],
@@ -87,6 +87,9 @@ function renderTexts() {
   $("#meter-label").textContent = t.meter;
   $("#meter").title = t.meterTip;
   $("#settings-button").textContent = `⚙  ${t.settings}`;
+  $("#language").value = page.lang;
+  $("#language").title = t.langInfo;
+  $("#language").setAttribute("aria-label", t.interfaceLang);
   $("#chart").setAttribute("aria-label", t.chart);
   spectrum.setLegend(t.spectrumLegend);
   renderF3Legend();
@@ -101,6 +104,10 @@ function renderTabs() {
   $("#chart-frame").hidden = page.tab !== "chart";
   $("#spectrum-frame").hidden = page.tab !== "spectrum";
 }
+
+$("#language").onchange = () => {
+  send({ type: "setting", name: "lang", value: $("#language").value });
+};
 
 for (const button of document.querySelectorAll("#tabs button")) {
   button.onclick = () => {
@@ -302,11 +309,6 @@ function renderSettings() {
   const set = page.settings;
   const dialog = $("#settings");
   const change = (name, value) => send({ type: "setting", name, value });
-  const language = document.createElement("select");
-  for (const [code, name] of [["en", "English"], ["fr", "Français"]]) {
-    language.append(new Option(name, code, false, code === set.lang));
-  }
-  language.onchange = () => change("lang", language.value);
   const mapping = document.createElement("div");
   for (const value of ["corners", "shared"]) {
     const radio = Object.assign(document.createElement("input"), {
@@ -326,7 +328,6 @@ function renderSettings() {
   ].join("\n\n");
   dialog.replaceChildren(
     text("h2", t.settings),
-    setting(t.interfaceLang, language, t.langInfo),
     setting(t.mapping, mapping, mappingInfo),
     checkbox(t.normalized, set.normalized, (on) => change("normalized", on), t.normInfo),
     checkbox(t.triangles, set.triangles, (on) => change("triangles", on), t.trianglesInfo),

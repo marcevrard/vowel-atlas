@@ -15,16 +15,18 @@ It runs in a web browser, with nothing to install: <https://marcevrard.github.io
    The browser asks for permission to use it.
 
 3. Stay quiet for two seconds while the page measures the noise in the room.
+   The Spectrum tab then shows the spectrum of your voice, with the formants marked, without any calibration.
 
-4. Hold the three corner vowels of the language, such as *i*, *a*, and *u*, until each bar fills.
+4. Open the Vowel chart tab, and hold the three corner vowels of the language, such as *i*, *a*, and *u*, until each bar fills.
    This calibration adapts the chart to your voice.
 
 5. Explore the chart, switch to the vowels of another language, or start a 60-second round.
    Higher levels add vowels and shrink the targets.
 
-The Settings button holds the interface language, the placement of the targets, the normalized chart, the frequency scale, and more.
+The menu at the top right chooses the interface language.
+Until calibration starts, it also sets the vowels to calibrate.
+The Settings button next to it holds the placement of the targets, the normalized chart, the frequency scale, and more.
 An "i" button next to each setting explains it.
-The Spectrum tab shows the spectrum of your voice, with the formants marked.
 
 Add `?lang=fr` to the address for a French interface.
 

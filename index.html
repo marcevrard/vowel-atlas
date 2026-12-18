@@ -13,16 +13,20 @@
     <div id="meter" class="meter off" role="meter" aria-valuemin="-60" aria-valuemax="0">
       <div class="fill"></div><div class="peak"></div><div class="gate"></div>
     </div>
+    <select id="language" aria-label="Language">
+      <option value="en">English</option>
+      <option value="fr">Français</option>
+    </select>
     <button id="settings-button" type="button"></button>
   </header>
   <main>
     <section id="views">
       <nav id="tabs" role="tablist">
-        <button type="button" role="tab" data-tab="chart" aria-selected="true"></button>
-        <button type="button" role="tab" data-tab="spectrum" aria-selected="false"></button>
+        <button type="button" role="tab" data-tab="spectrum" aria-selected="true"></button>
+        <button type="button" role="tab" data-tab="chart" aria-selected="false"></button>
       </nav>
-      <div id="chart-frame" class="frame"><canvas id="chart"></canvas></div>
-      <div id="spectrum-frame" class="frame" hidden><canvas id="spectrum"></canvas></div>
+      <div id="spectrum-frame" class="frame"><canvas id="spectrum"></canvas></div>
+      <div id="chart-frame" class="frame" hidden><canvas id="chart"></canvas></div>
     </section>
     <aside id="panel"></aside>
   </main>
